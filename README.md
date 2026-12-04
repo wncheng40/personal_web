@@ -1,6 +1,6 @@
 # Weilin Cheng — Portfolio
 
-Single-page portfolio (white ground, data-viz accents) rebuilt from the Google Sites version.
+Single-page portfolio (white ground, data-viz accents).
 Live at **https://wlc.gd.edu.kg** (custom domain) — also served at https://wnceng40.github.io.
 
 ## Repo & deploy
@@ -12,13 +12,6 @@ This is the GitHub Pages **user site** repo `wncheng40/wncheng40.github.io`.
   - DNS: `wlc.gd.edu.kg` → `CNAME wnceng40.github.io`
   - Enable **Enforce HTTPS** in Settings → Pages once the certificate is issued
 
-## Preview locally
-
-```bash
-cd ~/portfolio
-python3 -m http.server 4173
-# open http://127.0.0.1:4173/
-```
 
 ## Structure
 
