@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U.S. CO2 Emissions Analysis — Weilin Cheng</title>
+  <meta name="description" content="An interactive Power BI dashboard that answers who emits what, where, and whether U.S. emissions are actually declining — 1970–2021.">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=12">
+  <style>
+    /* ---- project page additions ---- */
+    .proj-hero { padding: 132px 0 64px; border-bottom: 1px solid var(--line); }
+    .proj-hero .eyebrow { margin-bottom: 18px; }
+    .proj-hero h1 { font-family: var(--font-display); font-size: clamp(38px, 6vw, 64px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; margin: 0 0 22px; }
+    .proj-hero .lede { font-size: 19px; line-height: 1.65; color: var(--ink-2); max-width: 720px; margin: 0; }
+    .proj-section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    .proj-section:last-of-type { border-bottom: 0; }
+    .proj-grid { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; }
+    @media (max-width: 860px) { .proj-grid { grid-template-columns: 1fr; gap: 24px; } }
+    .proj-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+    .proj-body h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 18px; }
+    .proj-body p { font-size: 16.5px; line-height: 1.7; color: var(--ink-2); margin: 0 0 16px; max-width: 720px; }
+    .proj-body ul.plain { margin: 0; padding: 0; list-style: none; max-width: 720px; }
+    .proj-body ul.plain li { position: relative; padding: 12px 0 12px 26px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+    .proj-body ul.plain li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+    .proj-body ul.plain li strong { color: var(--ink); font-weight: 600; }
+    .proj-figure { margin: 0; }
+    .proj-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    .proj-figure figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .res-list { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px; font-family: var(--font-display); font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--accent); transition: background .18s, color .18s; }
+    .btn-dark { background: var(--accent); color: #fff; }
+    .btn-dark:hover { background: var(--accent-deep); }
+    .btn-ghost { color: var(--accent); background: transparent; }
+    .btn-ghost:hover { background: rgba(13, 95, 138, .08); }
+    .proj-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+    .proj-back:hover { color: var(--accent); }
+    .proj-footer { padding: 40px 0 56px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="proj-hero">
+      <div class="wrap">
+        <a class="proj-back" href="../../">← Back to portfolio</a>
+        <div style="height: 28px;"></div>
+        <p class="eyebrow">Power BI · Case Study</p>
+        <h1>U.S. CO2 Emissions<br>Analysis (1970–2021)</h1>
+        <p class="lede"><strong style="color: var(--ink);">The goal of this project is to answer one question with data:</strong> after fifty years of climate policy, technology shifts, and economic change — who in the United States actually emits CO2, where, and is the country genuinely getting cleaner? I built an interactive Power BI dashboard so anyone can explore the answer, year by year.</p>
+      </div>
+    </header>
+
+    <section class="proj-section">
+      <div class="wrap proj-grid">
+        <div><p class="proj-label">01 — Why this analysis</p></div>
+        <div class="proj-body">
+          <h2>Emissions data is public. Understanding it isn't.</h2>
+          <p>U.S. emissions are reported across 50 states, a dozen economic sectors, and multiple fuel types, over five decades. The raw numbers exist — but they're scattered, aggregated in unhelpful ways, and almost impossible to read as a story. Journalists cite one number, policymakers cite another, and neither shows the underlying structure.</p>
+          <p>So instead of producing another static chart, I built a <strong style="color: var(--ink);">single source of truth</strong>: one dashboard where the total, the sectors, the fuels, and the geography can be filtered and cross-checked against each other — because a claim about emissions should be something you can interrogate, not just read.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <div class="wrap proj-grid">
+        <div><p class="proj-label">02 — The data</p></div>
+        <div class="proj-body">
+          <h2>52 years, every state, every sector</h2>
+          <p>The analysis uses a comprehensive public dataset covering annual U.S. CO2 emissions from <strong style="color: var(--ink);">1970 to 2021</strong>, broken down by state, economic sector (transportation, electric power, industrial, residential, commercial), and fuel type (coal, petroleum, natural gas).</p>
+          <ul class="plain">
+            <li><strong>Scope:</strong> 50 states × 5 sectors × 3+ fuel types × 52 years</li>
+            <li><strong>Source:</strong> <a href="https://www.kaggle.com/datasets/alistairking/u-s-co2-emissions" target="_blank" rel="noopener" style="color: var(--accent);">Kaggle — U.S. CO2 Emissions dataset</a></li>
+            <li><strong>Cleaning:</strong> Power Query — missing values handled, aggregate "All Fuels" rows separated from fuel-level analysis, data types enforced</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <div class="wrap">
+        <div class="proj-grid">
+          <div><p class="proj-label">03 — The dashboard</p></div>
+          <div class="proj-body">
+            <h2>What it lets you see</h2>
+            <p>The dashboard is built for dynamic exploration, not a fixed narrative. A timeline slicer drives every visual, so any year — or any range — instantly reshapes the whole page:</p>
+            <ul class="plain">
+              <li><strong>Executive KPI strip</strong> — total emissions for the selected year, a color-coded year-over-year change (red up, green down), and the top-emitting sector, fuel, and state at a glance</li>
+              <li><strong>Sector trend area chart</strong> — how each economic sector's contribution evolved over 50 years, so structural shifts are visible, not guessed</li>
+              <li><strong>Geospatial map</strong> — the geographic distribution of emissions, making high-emitting states immediately identifiable</li>
+              <li><strong>Timeline slicer</strong> — replaced Power BI's default filter pane; one gesture scrubs across the entire 1970–2021 range</li>
+            </ul>
+          </div>
+        </div>
+        <div style="height: 40px;"></div>
+        <figure class="proj-figure">
+          <img src="../../assets/img/co2-dashboard.jpg" alt="Power BI dashboard — U.S. CO2 emissions, KPI strip, sector trends, and state map" width="1600" height="868" loading="lazy" decoding="async">
+          <figcaption>Full dashboard view — KPIs, sector breakdown, and state map, all filtered by the timeline slicer</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <div class="wrap proj-grid">
+        <div><p class="proj-label">04 — What the data says</p></div>
+        <div class="proj-body">
+          <h2>Three findings worth arguing about</h2>
+          <ul class="plain">
+            <li><strong>Total emissions peaked in the mid-2000s and have trended down since</strong> — the U.S. is genuinely cleaner than its 2007 peak, but the decline is far from linear, and the YoY KPI shows it wobbling year to year.</li>
+            <li><strong>Transportation overtook electric power as the top-emitting sector</strong> — driven largely by coal's collapse in power generation. The "dirtiest sector" changed identity during the dataset's lifetime, which is exactly the kind of structural shift a static chart hides.</li>
+            <li><strong>Emissions are highly concentrated geographically</strong> — a small number of states account for a disproportionate share of the national total, meaning national averages mask where the real levers are.</li>
+          </ul>
+          <p style="margin-top: 18px;">These are the three claims the dashboard is built to test — and because every visual is filterable, each one can be checked against a specific year, state, or fuel rather than taken on faith.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <div class="wrap proj-grid">
+        <div><p class="proj-label">05 — How it was built</p></div>
+        <div class="proj-body">
+          <h2>Process</h2>
+          <ul class="plain">
+            <li><strong>ETL with Power Query</strong> — imported the raw dataset, handled missing values, filtered aggregate "All Fuels" categories out of fuel-level calculations, and enforced consistent data types</li>
+            <li><strong>Data model &amp; DAX</strong> — built a relational model and wrote time-intelligence measures from scratch for YoY change, plus ranking logic to surface the top sector, fuel, and state for any selected year</li>
+            <li><strong>Dashboard design</strong> — layout guides the eye from KPIs down to detail; conditional formatting gives instant red/green performance cues; the default filter pane was swapped for a timeline slicer to make 50 years of history explorable in one drag</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <div class="wrap">
+        <p class="proj-label">06 — Explore it yourself</p>
+        <div style="height: 14px;"></div>
+        <div class="res-list">
+          <a class="btn btn-dark" href="https://www.kaggle.com/datasets/alistairking/u-s-co2-emissions" target="_blank" rel="noopener">Dataset on Kaggle</a>
+          <a class="btn btn-ghost" href="https://drive.google.com/file/d/1o0GJEbOF8N-4WENID3dLaevq1QyC0RMt/view?usp=drive_link" target="_blank" rel="noopener">Download .pbix</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/weilin-cheng/" target="_blank" rel="noopener">Ask me about it</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="proj-footer">
+      <div class="wrap">© 2026 Weilin Cheng · Built with Power BI, Power Query &amp; DAX</div>
+    </footer>
+  </main>
+</body>
+</html>

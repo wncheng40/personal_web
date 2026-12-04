@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicant Management Hub — Weilin Cheng</title>
+  <meta name="description" content="A centralized Search Form interface in Zoho Sheet that turns three scattered applicant spreadsheets into one point of control — searchable, macro-powered, and error-proof.">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=12">
+  <style>
+    .proj-hero { padding: 132px 0 64px; border-bottom: 1px solid var(--line); }
+    .proj-hero .eyebrow { margin-bottom: 18px; }
+    .proj-hero h1 { font-family: var(--font-display); font-size: clamp(38px, 6vw, 64px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; margin: 0 0 22px; }
+    .proj-hero .lede { font-size: 19px; line-height: 1.65; color: var(--ink-2); max-width: 720px; margin: 0; }
+    .proj-section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    .proj-section:last-of-type { border-bottom: 0; }
+    .proj-grid { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; }
+    @media (max-width: 860px) { .proj-grid { grid-template-columns: 1fr; gap: 24px; } }
+    .proj-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+    .proj-body h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 18px; }
+    .proj-body p { font-size: 16.5px; line-height: 1.7; color: var(--ink-2); margin: 0 0 16px; max-width: 720px; }
+    .proj-body ul.plain { margin: 0; padding: 0; list-style: none; max-width: 720px; }
+    .proj-body ul.plain li { position: relative; padding: 12px 0 12px 26px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+    .proj-body ul.plain li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+    .proj-body ul.plain li strong { color: var(--ink); font-weight: 600; }
+    /* ---- zigzag how-to steps: text + image, alternating sides on desktop ---- */
+    .step { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 36px 0; }
+    .step + .step { border-top: 1px solid var(--line); }
+    .step-text h3 { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; }
+    .step-text h3 .step-no { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-right: 10px; }
+    .step-text p { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); margin: 0; }
+    /* even steps flip: image left, text right */
+    .step.flip .step-text { order: 2; }
+    .step.flip .step-fig { order: 1; }
+    @media (max-width: 860px) {
+      .step { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
+      .step.flip .step-text, .step.flip .step-fig { order: initial; }
+      .step-fig { order: 2; } /* text first, image below on mobile */
+    }
+    .shot-figure { margin: 0; }
+    .shot-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .shot-figure figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .res-list { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px; font-family: var(--font-display); font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--accent); transition: background .18s, color .18s; }
+    .btn-dark { background: var(--accent); color: #fff; }
+    .btn-dark:hover { background: var(--accent-deep); }
+    .btn-ghost { color: var(--accent); background: transparent; }
+    .btn-ghost:hover { background: rgba(13, 95, 138, .08); }
+    .proj-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+    .proj-back:hover { color: var(--accent); }
+    .proj-footer { padding: 40px 0 56px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="proj-hero">
+      <div class="wrap">
+        <a class="proj-back" href="../../">← Back to portfolio</a>
+        <div style="height: 28px;"></div>
+        <p class="eyebrow">Zoho Sheet · Automation</p>
+        <h1>Applicant<br>Management Hub</h1>
+        <p class="lede"><strong style="color: var(--ink);">The goal of this project is simple:</strong> staff were juggling three separate spreadsheets to answer one recurring question — "what's the status of this applicant?" — so I built a single Search Form interface that turns three scattered sheets into one point of control.</p>
+      </div>
+    </header>
+
+    <section class="proj-section">
+      <div class="wrap proj-grid">
+        <div><p class="proj-label">01 — The problem</p></div>
+        <div class="proj-body">
+          <h2>Three sheets, one question, zero answers</h2>
+          <p>Applicant data lived in three separate Zoho Sheets — <strong style="color: var(--ink);">Applicant_Status</strong>, <strong style="color: var(--ink);">Personal_info</strong>, and <strong style="color: var(--ink);">Payment Status</strong>. To search, update, or create a single record, staff had to hop between all three, re-enter the same values, and hope nothing landed in the wrong column.</p>
+          <p>The cost wasn't just time. Every manual hop is a chance to update one sheet and forget the other two — which is exactly how credential records end up quietly contradicting each other.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <div class="wrap proj-grid">
+        <div><p class="proj-label">02 — The solution</p></div>
+        <div class="proj-body">
+          <h2>One form as the single point of control</h2>
+          <p>The hub is built on a centralized <strong style="color: var(--ink);">Search Form</strong> sheet that talks to all three data sheets behind the scenes:</p>
+          <ul class="plain">
+            <li><strong>Native functions</strong> — INDEX, MATCH, and VLOOKUP pull applicant records from every sheet into one view</li>
+            <li><strong>Deluge-script macros</strong> — one-click buttons commit edits back to the correct sheet, so the source of truth updates in one action instead of three</li>
+            <li><strong>Guided workflow</strong> — search → confirm identity → view profile → edit and save, with each step visible on screen</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <div class="wrap">
+        <p class="proj-label">03 — How to use it</p>
+        <div style="height: 20px;"></div>
+
+        <div class="step">
+          <div class="step-text">
+            <h3><span class="step-no">01</span>Applicant Search Portal</h3>
+            <p>The main table lists applicants and filters by company name. To query a single individual, use the <em>Search (ID/Name)</em> field at the top — their record appears in the highlighted top row. Confirm it's the right person, then click <em>Search</em> to run the macro and move to the next stage.</p>
+          </div>
+          <figure class="shot-figure step-fig">
+            <img src="../../assets/img/hub-2.jpg" alt="Applicant Search Portal — searchable applicant table with company filter and highlighted result row" width="732" height="582" loading="lazy" decoding="async">
+            <figcaption>Filter by company, or search a single ID / name</figcaption>
+          </figure>
+        </div>
+
+        <div class="step flip">
+          <div class="step-text">
+            <h3><span class="step-no">02</span>Detailed Applicant Profile</h3>
+            <p>After a successful search, this form gives a complete at-a-glance record of the person: personal information and ID numbers up top, residential address below, the credential status in the Account section — e.g. "Denied, license revoked" — and the associated company's details at the bottom.</p>
+          </div>
+          <figure class="shot-figure step-fig">
+            <img src="../../assets/img/hub-3.jpg" alt="Detailed Applicant Profile — personal info, address, credential status, and company information in one form" width="558" height="557" loading="lazy" decoding="async">
+            <figcaption>One consolidated record per person</figcaption>
+          </figure>
+        </div>
+
+        <div class="step">
+          <div class="step-text">
+            <h3><span class="step-no">03</span>Record Management &amp; Action Panel</h3>
+            <p>The action column on the right side of the profile. After editing anything on the left, <em>Add / Update Personal Info</em> commits personal and address changes, <em>Add / Update Applicant</em> saves the core credential account, and <em>Clear</em> resets every field — ready for the next entry.</p>
+          </div>
+          <figure class="shot-figure step-fig">
+            <img src="../../assets/img/hub-4.jpg" alt="Record Management and Action Panel — Add / Update and Clear buttons" width="558" height="499" loading="lazy" decoding="async">
+            <figcaption>One click saves to the correct source sheet</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <div class="wrap">
+        <p class="proj-label">04 — Explore</p>
+        <div style="height: 14px;"></div>
+        <div class="res-list">
+          <a class="btn btn-dark" href="https://sheet.zohopublic.com/sheet/published/mwqcj3f1d783a386a433fb6dec65f0fef60a8" target="_blank" rel="noopener">Open live demo</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/weilin-cheng/" target="_blank" rel="noopener">Ask me about it</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="proj-footer">
+      <div class="wrap">© 2026 Weilin Cheng · Built with Zoho Sheet, native functions &amp; Deluge macros</div>
+    </footer>
+  </main>
+</body>
+</html>
