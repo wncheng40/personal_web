@@ -1,6 +1,16 @@
 # Weilin Cheng — Portfolio
 
 Single-page portfolio (white ground, data-viz accents) rebuilt from the Google Sites version.
+Live at **https://wlc.gd.edu.kg** (custom domain) — also served at https://wnceng40.github.io.
+
+## Repo & deploy
+
+This is the GitHub Pages **user site** repo `wncheng40/wncheng40.github.io`.
+
+- Deploy: GitHub Pages, Source = `Deploy from a branch`, branch `main`, `/ (root)`
+- Custom domain: `wlc.gd.edu.kg` via the `CNAME` file at repo root
+  - DNS: `wlc.gd.edu.kg` → `CNAME wnceng40.github.io`
+  - Enable **Enforce HTTPS** in Settings → Pages once the certificate is issued
 
 ## Preview locally
 
@@ -14,33 +24,30 @@ python3 -m http.server 4173
 
 ```
 portfolio/
-├── index.html
-└── assets/
-    ├── css/style.css
-    ├── js/main.js
-    └── img/project-1.png … project-8.png
+├── index.html                      # single-page site (About / Skills / Projects / Experience / Contact)
+├── CNAME                           # wlc.gd.edu.kg
+├── assets/
+│   ├── css/style.css
+│   ├── js/main.js
+│   └── img/
+│       ├── portrait.jpg            # arch-vignetted portrait
+│       ├── project-1..8.jpg        # project card thumbnails
+│       ├── co2-dashboard.jpg       # CO2 Power BI dashboard screenshot
+│       └── hub-2..4.jpg            # Applicant Hub UI screenshots
+└── projects/
+    ├── co2-emissions/index.html    # U.S. CO2 Emissions Analysis (Power BI case study)
+    └── applicant-hub/index.html    # Applicant Management Hub (Zoho Sheet)
 ```
 
-## Sections
+## Notes for editing
 
-- Hero — name, positioning line, quick facts, animated chart card
-- About — story, facts, 100+ clients stat
-- Skills — analysis, BI, data engineering, applied AI
-- Projects — 8 work samples with links where available
-- Experience — 4 roles / education entries
-- Contact — email, LinkedIn, GitHub, Tableau, Kaggle
-
-## Deploy to GitHub Pages
-
-1. Create a new repo (e.g. `wncheng40/portfolio`).
-2. Push the contents of this folder to `main`.
-3. Repo Settings → Pages → Source: `Deploy from a branch` → `main` / `/ (root)`.
-4. The site appears at `https://wncheng40.github.io/portfolio/`.
-5. To use `wlc.gd.edu.kg`, add a `CNAME` file containing `wlc.gd.edu.kg`, then point the domain's DNS to GitHub Pages.
-
-## To confirm / replace
-
-Project titles and descriptions were inferred from the current site's thumbnails and GitHub repos.
-Replace with the exact titles, one-line descriptions, and direct links (Tableau viz URLs, repo URLs)
-where available. Project images are 266×266 screenshots of the current embeds — higher-resolution
-originals will look sharper.
+- **Project cards** live in the `#projects` grid in `index.html`; two cards link to the internal
+  pages under `projects/`, the rest link out (Tableau, GitHub, Kaggle, external demos).
+- **CSS / image caching**: when you change `style.css` or an image, bump the `?v=` query string in
+  the `<link>` / `src` references (e.g. `style.css?v=12` → `?v=13`), then hard-refresh
+  (`Cmd + Shift + R`).
+- **CO2 page**: opens with the project goal → why → data (Kaggle dataset link) → dashboard →
+  findings → process. The `.pbix` download links to the Google Drive file.
+- **Applicant Hub page**: problem → solution → zigzag how-to (alternating text/image rows,
+  stacks vertically on mobile). The live demo is linked via a button to the Zoho Sheet
+  published URL, not embedded.
