@@ -10,8 +10,9 @@
   // Header border on scroll + active-section highlighting
   // One deterministic calculation per scroll frame (no observer race with the
   // bottom-of-page rule): the last section whose top has passed the probe line wins.
+  // (Project pages have no header/nav — every step below guards for that.)
   const onScroll = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
 
     if (!sections.length) return;
     const probe = window.innerHeight * 0.35;
@@ -34,27 +35,30 @@
 
   // Mobile menu
   // (JS active: let CSS animate the panel via .is-open; keep `hidden` only for no-JS)
-  menu.hidden = false;
+  // Project pages have no toggle/menu — skip entirely so nothing below breaks.
   const closeMenu = () => {
     toggle.setAttribute('aria-expanded', 'false');
     menu.classList.remove('is-open');
   };
 
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    menu.classList.toggle('is-open', !open);
-  });
+  if (toggle && menu) {
+    menu.hidden = false;
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      menu.classList.toggle('is-open', !open);
+    });
 
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
-  });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
 
-  document.addEventListener('click', (e) => {
-    if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) closeMenu();
-  });
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) closeMenu();
+    });
+  }
 
   // Reveal-on-scroll: fade-up each element marked with [data-reveal]
   // the first time it enters the viewport. Skipped for users who
