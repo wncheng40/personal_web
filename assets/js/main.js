@@ -7,20 +7,27 @@
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 
-  // Header border on scroll + bottom-of-page handling
+  // Header border on scroll + active-section highlighting
+  // One deterministic calculation per scroll frame (no observer race with the
+  // bottom-of-page rule): the last section whose top has passed the probe line wins.
   const onScroll = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 8);
-    // The last section (Contact) is short and sits at the very bottom of the
-    // page, so it can never reach the active-section observer's detection band.
-    // Force-highlight it when the page is scrolled all the way down.
+
+    if (!sections.length) return;
+    const probe = window.innerHeight * 0.35;
+    let currentId = '';
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= probe) currentId = section.id;
+    }
+    // Short last section (Contact) never reaches the probe line when the page
+    // is scrolled to the very bottom — force it there.
     const atBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-    if (atBottom && sections.length) {
-      const last = `#${sections[sections.length - 1].id}`;
-      navLinks.forEach((link) =>
-        link.classList.toggle('is-active', link.getAttribute('href') === last)
-      );
-    }
+    if (atBottom) currentId = sections[sections.length - 1].id;
+
+    navLinks.forEach((link) =>
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${currentId}`)
+    );
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -48,34 +55,6 @@
   document.addEventListener('click', (e) => {
     if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) closeMenu();
   });
-
-  // Active section highlighting
-  if ('IntersectionObserver' in window && sections.length) {
-    const visible = new Map();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-        });
-
-        let current = '';
-        let best = 0;
-        visible.forEach((ratio, id) => {
-          if (ratio > best) { best = ratio; current = id; }
-        });
-
-        if (current) {
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === `#${current}`);
-          });
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-  }
 
   // Reveal-on-scroll: fade-up each element marked with [data-reveal]
   // the first time it enters the viewport. Skipped for users who
