@@ -7,9 +7,20 @@
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 
-  // Header border on scroll
+  // Header border on scroll + bottom-of-page handling
   const onScroll = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 8);
+    // The last section (Contact) is short and sits at the very bottom of the
+    // page, so it can never reach the active-section observer's detection band.
+    // Force-highlight it when the page is scrolled all the way down.
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (atBottom && sections.length) {
+      const last = `#${sections[sections.length - 1].id}`;
+      navLinks.forEach((link) =>
+        link.classList.toggle('is-active', link.getAttribute('href') === last)
+      );
+    }
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
