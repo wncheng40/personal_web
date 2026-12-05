@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=12">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=13">
   <style>
     /* ---- project page additions ---- */
     .proj-hero { padding: 132px 0 64px; border-bottom: 1px solid var(--line); }
@@ -58,7 +58,7 @@
     <section class="proj-section">
       <div class="wrap proj-grid">
         <div><p class="proj-label">01 — Why this analysis</p></div>
-        <div class="proj-body">
+        <div class="proj-body" data-reveal>
           <h2>Emissions data is public. Understanding it isn't.</h2>
           <p>U.S. emissions are reported across 50 states, a dozen economic sectors, and multiple fuel types, over five decades. The raw numbers exist — but they're scattered, aggregated in unhelpful ways, and almost impossible to read as a story. Journalists cite one number, policymakers cite another, and neither shows the underlying structure.</p>
           <p>So instead of producing another static chart, I built a <strong style="color: var(--ink);">single source of truth</strong>: one dashboard where the total, the sectors, the fuels, and the geography can be filtered and cross-checked against each other — because a claim about emissions should be something you can interrogate, not just read.</p>
@@ -69,7 +69,7 @@
     <section class="proj-section">
       <div class="wrap proj-grid">
         <div><p class="proj-label">02 — The data</p></div>
-        <div class="proj-body">
+        <div class="proj-body" data-reveal>
           <h2>52 years, every state, every sector</h2>
           <p>The analysis uses a comprehensive public dataset covering annual U.S. CO2 emissions from <strong style="color: var(--ink);">1970 to 2021</strong>, broken down by state, economic sector (transportation, electric power, industrial, residential, commercial), and fuel type (coal, petroleum, natural gas).</p>
           <ul class="plain">
@@ -85,7 +85,7 @@
       <div class="wrap">
         <div class="proj-grid">
           <div><p class="proj-label">03 — The dashboard</p></div>
-          <div class="proj-body">
+          <div class="proj-body" data-reveal>
             <h2>What it lets you see</h2>
             <p>The dashboard is built for dynamic exploration, not a fixed narrative. A timeline slicer drives every visual, so any year — or any range — instantly reshapes the whole page:</p>
             <ul class="plain">
@@ -97,7 +97,7 @@
           </div>
         </div>
         <div style="height: 40px;"></div>
-        <figure class="proj-figure">
+        <figure class="proj-figure" data-reveal>
           <img src="../../assets/img/co2-dashboard.jpg" alt="Power BI dashboard — U.S. CO2 emissions, KPI strip, sector trends, and state map" width="1600" height="868" loading="lazy" decoding="async">
           <figcaption>Full dashboard view — KPIs, sector breakdown, and state map, all filtered by the timeline slicer</figcaption>
         </figure>
@@ -107,7 +107,7 @@
     <section class="proj-section">
       <div class="wrap proj-grid">
         <div><p class="proj-label">04 — What the data says</p></div>
-        <div class="proj-body">
+        <div class="proj-body" data-reveal>
           <h2>Three findings worth arguing about</h2>
           <ul class="plain">
             <li><strong>Total emissions peaked in the mid-2000s and have trended down since</strong> — the U.S. is genuinely cleaner than its 2007 peak, but the decline is far from linear, and the YoY KPI shows it wobbling year to year.</li>
@@ -122,7 +122,7 @@
     <section class="proj-section">
       <div class="wrap proj-grid">
         <div><p class="proj-label">05 — How it was built</p></div>
-        <div class="proj-body">
+        <div class="proj-body" data-reveal>
           <h2>Process</h2>
           <ul class="plain">
             <li><strong>ETL with Power Query</strong> — imported the raw dataset, handled missing values, filtered aggregate "All Fuels" categories out of fuel-level calculations, and enforced consistent data types</li>
@@ -137,7 +137,7 @@
       <div class="wrap">
         <p class="proj-label">06 — Explore it yourself</p>
         <div style="height: 14px;"></div>
-        <div class="res-list">
+        <div class="res-list" data-reveal>
           <a class="btn btn-dark" href="https://www.kaggle.com/datasets/alistairking/u-s-co2-emissions" target="_blank" rel="noopener">Dataset on Kaggle</a>
           <a class="btn btn-ghost" href="https://drive.google.com/file/d/1o0GJEbOF8N-4WENID3dLaevq1QyC0RMt/view?usp=drive_link" target="_blank" rel="noopener">Download .pbix</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/weilin-cheng/" target="_blank" rel="noopener">Ask me about it</a>

@@ -63,4 +63,26 @@
 
     sections.forEach((section) => observer.observe(section));
   }
+
+  // Reveal-on-scroll: fade-up each element marked with [data-reveal]
+  // the first time it enters the viewport. Skipped for users who
+  // prefer reduced motion (accessibility setting).
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const targets = [...document.querySelectorAll('[data-reveal]')];
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target); // reveal once only
+        });
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
+    );
+    targets.forEach((el) => revealObserver.observe(el));
+  } else {
+    // no observer or reduced motion: show everything immediately
+    document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-revealed'));
+  }
 })();
