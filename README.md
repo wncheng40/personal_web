@@ -1,15 +1,15 @@
 # Weilin Cheng — Portfolio
 
 Single-page portfolio (white ground, data-viz accents).
-Live at **https://wlc.gd.edu.kg** (custom domain) — also served at https://wnceng40.github.io.
+Live at **https://wlc.gd.edu.kg** (custom domain)
 
 ## Repo & deploy
 
-This is the GitHub Pages **user site** repo `wncheng40/wncheng40.github.io`.
+This is the GitHub Pages **user site** repo `wncheng40/wncheng40.github.io/personal_web`.
 
 - Deploy: GitHub Pages, Source = `Deploy from a branch`, branch `main`, `/ (root)`
 - Custom domain: `wlc.gd.edu.kg` via the `CNAME` file at repo root
-  - DNS: `wlc.gd.edu.kg` → `CNAME wnceng40.github.io`
+  - DNS: `wlc.gd.edu.kg` → `CNAME wncheng40.github.io`
   - Enable **Enforce HTTPS** in Settings → Pages once the certificate is issued
 
 
