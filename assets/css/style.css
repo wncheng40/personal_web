@@ -225,12 +225,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .mobile-menu {
   display: none;
-  background: var(--ink);
+  background: var(--accent-deep);
   overflow: hidden;
   max-height: 0;
   opacity: 0;
   visibility: hidden;
-  box-shadow: 0 22px 34px -22px rgba(16, 24, 32, .5);
+  box-shadow: 0 22px 34px -22px rgba(13, 77, 115, .55);
   transition:
     max-height .38s var(--ease),
     opacity .26s var(--ease),
