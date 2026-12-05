@@ -340,13 +340,41 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin-top: 34px;
 }
 
+/* Hero meta band: quick facts left, social icons right — one anchored strip */
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 22px;
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+/* Hero social icons — quiet secondary actions, anchored to the meta band */
+.hero-social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-social a {
+  color: var(--muted);
+  display: inline-flex;
+  padding: 4px;
+  transition: color .15s ease, transform .15s var(--ease);
+}
+.hero-social a:hover { color: var(--accent); transform: translateY(-1px); }
+.hero-social svg { width: 20px; height: 20px; display: block; }
+
+.hero-meta {
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: .04em;
@@ -922,7 +950,7 @@ a.project-card:hover .project-thumb img { transform: scale(1.03); }
     padding-block: 40px 56px;
   }
   .hero-visual { justify-self: start; width: min(100%, 470px); margin-top: 8px; }
-  .hero-meta { margin-top: 32px; }
+  .hero-meta-row { margin-top: 32px; }
 
   .section-grid { grid-template-columns: 1fr; gap: 36px; }
 
