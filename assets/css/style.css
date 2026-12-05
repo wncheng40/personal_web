@@ -225,19 +225,49 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .mobile-menu {
   display: none;
-  border-top: 1px solid var(--line);
-  background: #fff;
-  padding: 10px var(--gutter) 22px;
+  background: var(--ink);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 22px 34px -22px rgba(16, 24, 32, .5);
+  transition:
+    max-height .38s var(--ease),
+    opacity .26s var(--ease),
+    visibility 0s linear .38s;
 }
 .mobile-menu a {
   display: block;
-  padding: 14px 4px;
-  color: var(--ink);
+  padding: 15px var(--gutter);
+  color: rgba(255, 255, 255, .82);
   font-size: 18px;
   font-family: var(--font-display);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .28s var(--ease), transform .28s var(--ease),
+    color .15s ease, padding-left .2s var(--ease), background-color .15s ease;
 }
-.mobile-menu a:last-child { border-bottom: 0; }
+.mobile-menu a:first-child { padding-top: 20px; }
+.mobile-menu a:last-child { border-bottom: 0; padding-bottom: 24px; }
+.mobile-menu a:hover { color: #fff; padding-left: calc(var(--gutter) + 6px); }
+.mobile-menu a:active { background: rgba(255, 255, 255, .07); }
+.mobile-menu.is-open {
+  max-height: 420px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    max-height .38s var(--ease),
+    opacity .26s var(--ease),
+    visibility 0s;
+}
+.mobile-menu.is-open a { opacity: 1; transform: none; }
+/* stagger the links in on open (delay applies to opacity/transform only) */
+.mobile-menu.is-open a:nth-child(1) { transition-delay: .04s, .04s, 0s, 0s, 0s; }
+.mobile-menu.is-open a:nth-child(2) { transition-delay: .09s, .09s, 0s, 0s, 0s; }
+.mobile-menu.is-open a:nth-child(3) { transition-delay: .14s, .14s, 0s, 0s, 0s; }
+.mobile-menu.is-open a:nth-child(4) { transition-delay: .19s, .19s, 0s, 0s, 0s; }
+.mobile-menu.is-open a:nth-child(5) { transition-delay: .24s, .24s, 0s, 0s, 0s; }
 
 /* ---------- Hero ---------- */
 

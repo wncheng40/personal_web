@@ -26,15 +26,17 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   // Mobile menu
+  // (JS active: let CSS animate the panel via .is-open; keep `hidden` only for no-JS)
+  menu.hidden = false;
   const closeMenu = () => {
-    menu.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('is-open');
   };
 
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!open));
-    menu.hidden = open;
+    menu.classList.toggle('is-open', !open);
   });
 
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
